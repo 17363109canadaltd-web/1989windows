@@ -353,6 +353,17 @@ section[id] { scroll-margin-top: 84px; }
 @media (max-width: 900px) { .sys-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } .projects { grid-template-columns: 1fr; } .projects img { aspect-ratio: 16 / 10; } }
 @media (max-width: 600px) { .sys-grid.five { grid-template-columns: 1fr; } }
 
+/* Our doors */
+.door-group { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(20px, 3vw, 40px); align-items: start; }
+.door-group + .range-h { margin-top: 56px; }
+.door-group > * { min-width: 0; }
+.door-group > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.sys-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding: 0; list-style: none; }
+.swatches li { width: 44px; height: 44px; border: 1px solid var(--line); }
+@media (max-width: 900px) { .door-group { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .sys-grid.two { grid-template-columns: 1fr; } }
+
 /* Product pages */
 a.card { text-decoration: none; color: var(--panel-fg); transition: transform .2s, box-shadow .2s; }
 a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(17,32,47,.2); }
@@ -412,7 +423,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
         <button class="drop-btn" type="button" aria-expanded="false" aria-controls="products-menu" aria-label="Show product menu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
         <ul class="drop-menu" id="products-menu">
           <li><a href="#windows-doors">Our Windows</a></li>
-          <li><a href="#entry-doors">Our Doors</a></li>
+          <li><a href="#doors">Our Doors</a></li>
           <li><a href="#sunrooms">Our Sunrooms</a></li>
         </ul>
       </div>
@@ -621,7 +632,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
           <div class="svc-body">
             <h3>Patio &amp; Entry Doors</h3>
             <p>Connect indoors and out with welcoming doors that balance beautiful design and practical performance.</p>
-            <a href="#entry-doors">Explore door options <span aria-hidden="true">→</span></a>
+            <a href="#doors">Explore door options <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -650,12 +661,12 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
             <span class="card-more">View windows and doors <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
-        <a class="card" href="#entry-doors">
+        <a class="card" href="#doors">
           <img src="img/entry-door.jpg" alt="Dark grey aluminium entry door with full-height handle and glass sidelight" loading="lazy">
           <div class="card-body">
-            <b>Entry doors</b>
-            <h3>Cast-aluminium entrance door collection</h3>
-            <span class="card-more">View entry doors <span aria-hidden="true">&rarr;</span></span>
+            <b>Doors</b>
+            <h3>Aluminium, vintage French and custom entry doors</h3>
+            <span class="card-more">View doors <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
         <a class="card" href="#sunrooms">
@@ -755,7 +766,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
           <img src="img/french-window.jpg" alt="Black arched French windows in a wood-panelled room" loading="lazy">
           <div class="card-body">
             <b>1. French windows</b>
-            <h3>Eiffel Collection arched and grilled windows and doors</h3>
+            <h3>Eiffel Collection arched and grilled windows</h3>
             <span class="card-more">View French windows <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
@@ -785,9 +796,9 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
     <div class="split-body">
       <a class="back" href="#windows-doors">&larr; Our windows</a>
       <p class="eyebrow" style="color:var(--tint)">Eiffel Collection</p>
-      <h2 class="h2" id="wd-h">French system windows and doors</h2>
+      <h2 class="h2" id="wd-h">French system windows</h2>
       <div class="rule"></div>
-      <p class="lead">French romance in the language of home. Classic arched and grilled designs in inward, outward, double-leaf and screened versions, with frame depths from 80mm to 125mm.</p>
+      <p class="lead">French romance in the language of home. Classic arched and grilled windows in inward, outward, double-leaf and screened versions, with frame depths from 80mm to 125mm. Looking for doors? See our <a href="#french-doors">vintage French doors</a>.</p>
       <p style="margin-top:32px"><a class="btn" href="#contact">Request a Quote</a></p>
     </div>
   </section>
@@ -795,7 +806,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
   <section data-page="french-windows" data-nav="products" class="section" id="wd-models" aria-labelledby="wd-m">
     <div class="wrap">
       <p class="eyebrow">Eiffel Series</p>
-      <h2 class="h2" id="wd-m">Windows and doors</h2>
+      <h2 class="h2" id="wd-m">Windows</h2>
       <div class="rule"></div>
       <div class="models">
         <article class="model">
@@ -813,14 +824,6 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
         <article class="model">
           <img src="img/fr-ms25-screen.jpg" alt="Black arched windows in a wood-panelled library" loading="lazy">
           <div class="model-body"><h3>Eiffel MS25 integrated French window and screen</h3><p class="tag">A breeze in every frame</p><ul><li>125mm frame depth</li><li>Seamlessly welded indoor glazing bead</li><li>Stainless steel insect and dust screen</li><li>Premium French hardware, smooth operation</li></ul></div>
-        </article>
-        <article class="model">
-          <img src="img/fr-mb80-door.jpg" alt="White arched French casement door opening to a garden" loading="lazy">
-          <div class="model-body"><h3>Eiffel MB80 French casement door</h3><p class="tag">A door to cherish</p><ul><li>80mm frame depth</li><li>Inward, outward or double-opening</li><li>24mm C-type thermal strip, triple seals</li><li>Bespoke premium hardware</li></ul></div>
-        </article>
-        <article class="model">
-          <img src="img/fr-ms25-door.jpg" alt="Black arched French entry door with glass panels" loading="lazy">
-          <div class="model-body"><h3>Eiffel MS25 outward-opening French door</h3><p class="tag">A seamless link between inside and out</p><ul><li>125mm frame depth</li><li>44mm ultra-wide thermal strip, triple seals</li><li>Decorative grille styles</li><li>Bespoke premium hardware</li></ul></div>
         </article>
       </div>
       <p class="note" style="font-size:14px; margin-top:24px">Grille styles: triangular, flat and large. See the <a href="#eiffel">Eiffel Series</a> for the four core pillars and opening size limits.</p>
@@ -1004,11 +1007,168 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
     </div>
   </section>
 
+  <!-- Our doors landing -->
+  <section data-page="doors" data-nav="products" class="split reverse" id="doors" aria-labelledby="od-h">
+    <div class="split-media" style="background-image:url('img/pivot-door.jpg')" role="img" aria-label="Black pivot entry door opening into a living room"></div>
+    <div class="split-body">
+      <a class="back" href="#products">&larr; All products</a>
+      <p class="eyebrow" style="color:var(--tint)">Products</p>
+      <h2 class="h2" id="od-h">Our doors</h2>
+      <div class="rule"></div>
+      <p class="lead">Three ranges: aluminium system doors for every entrance, vintage French doors with arched grilles, and custom entry doors made to your opening. Choose one to see the models and details.</p>
+      <p style="margin-top:32px"><a class="btn" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
+  <section data-page="doors" data-nav="products" class="section" id="door-ranges" aria-labelledby="dr-h">
+    <div class="wrap">
+      <p class="eyebrow">Three ranges</p>
+      <h2 class="h2" id="dr-h">Explore our doors</h2>
+      <div class="rule"></div>
+      <div class="cards">
+        <a class="card" href="#aluminium-doors">
+          <img src="img/ad-pivot-hero.jpg" alt="Tall dark aluminium pivot door in a glass wall" loading="lazy">
+          <div class="card-body">
+            <b>1. Aluminium doors</b>
+            <h3>Sliding, entrance, pivot and swing door systems</h3>
+            <span class="card-more">View aluminium doors <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="#french-doors">
+          <img src="img/fr-mb80-door.jpg" alt="White arched French casement door opening to a garden" loading="lazy">
+          <div class="card-body">
+            <b>2. Vintage French doors</b>
+            <h3>Eiffel Collection arched doors with classic grilles</h3>
+            <span class="card-more">View French doors <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="#entry-doors">
+          <img src="img/entry-door.jpg" alt="Dark grey aluminium entry door with full-height handle and glass sidelight" loading="lazy">
+          <div class="card-body">
+            <b>3. Custom entry doors</b>
+            <h3>Cast-aluminium front doors made to your opening</h3>
+            <span class="card-more">View custom entry doors <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aluminium doors page -->
+  <section data-page="aluminium-doors" data-nav="products" class="split reverse" id="aluminium-doors" aria-labelledby="ad-h">
+    <div class="split-media" style="background-image:url('img/ad-pivot-hero.jpg')" role="img" aria-label="Tall dark aluminium pivot door in a glass wall"></div>
+    <div class="split-body">
+      <a class="back" href="#doors">&larr; Our doors</a>
+      <p class="eyebrow" style="color:var(--tint)">Aluminium door systems</p>
+      <h2 class="h2" id="ad-h">Aluminium doors</h2>
+      <div class="rule"></div>
+      <p class="lead">Entrance, pivot, swing and sliding doors on aluminium system profiles, with European hardware and continuous seals in every door.</p>
+      <p style="margin-top:32px"><a class="btn" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
+  <section data-page="aluminium-doors" data-nav="products" class="section" id="ad-range" aria-labelledby="adr-h">
+    <div class="wrap">
+      <p class="eyebrow">Door systems</p>
+      <h2 class="h2" id="adr-h">Find your door</h2>
+      <div class="rule"></div>
+      <h3 class="range-h">Sliding doors</h3>
+      <p class="range-lead">Wide glass openings that slide aside, from panoramic patio doors to slim interior doors.</p>
+      <div class="door-group">
+        <img src="img/ad-sliding.jpg" alt="Modern house with full-width sliding glass doors opening onto a pool" loading="lazy">
+        <div class="sys-grid two">
+          <article class="sys"><p class="size">Up to 3000 × 3000 mm · 800 kg</p><h3>25 SPV panoramic sliding door</h3><p>An ultra-narrow 25 mm interlock and a flush, recessed-drainage track for near-uninterrupted glass. Optional BESA maglev motor with radar anti-pinch, remote and touch-free switch.</p></article><article class="sys"><p class="size">Up to 2860 × 3385 mm · 400 kg</p><h3>133 LSD lift &amp; slide door</h3><p>Sobinco lift-and-slide hardware, triple full-perimeter seals and hidden multi-channel drainage. Airtight grade 8, K value 2.4.</p></article><article class="sys"><p class="size">Interior</p><h3>Interior slim doors</h3><p>Minimal sliding and swing doors for inside the home, with a 16 mm interlock and single or insulated glass.</p></article>
+        </div>
+      </div>
+      <h3 class="range-h">Entrance &amp; pivot doors</h3>
+      <p class="range-lead">Front doors that make an entrance, with smart locks and motorised options.</p>
+      <div class="door-group">
+        <img src="img/ad-entrance.jpg" alt="Slim-frame glass pivot door standing open in a bright room" loading="lazy">
+        <div class="sys-grid two">
+          <article class="sys"><p class="size">Up to 3000 × 1400 mm · 180 kg</p><h3>65 OD electric entrance door</h3><p>A solid aluminium-panel front door with a German KFV integrated lock, concealed Sobinco closer and barrel hinges, Athmer anti-pinch system and AI voice control.</p></article><article class="sys"><p class="size">Up to 5000 × 5000 mm · 500 kg</p><h3>110 RSD electric pivot door</h3><p>A slim-frame statement pivot on Dutch FritsJurgens hardware, with an Italian ISEO automatic multi-point lock, Athmer drop seal, built-in exterior access control and hidden pull.</p></article>
+        </div>
+      </div>
+      <h3 class="range-h">Swing doors</h3>
+      <p class="range-lead">Hinged and floor-spring glass doors for patios, balconies and busy entrances.</p>
+      <div class="door-group">
+        <img src="img/ad-swing.jpg" alt="Glass pivot door opening onto a balcony beside a bookcase" loading="lazy">
+        <div class="sys-grid two">
+          <article class="sys"><p class="size">Up to 3000 × 1400 mm · 180 kg</p><h3>65 ID / 65 OD casement doors</h3><p>In- or out-opening glass doors with a 20 mm low threshold, continuous seals, one-piece hook lock and Sobinco Skyline handle in silver or matte black. Low-E argon glass, K value 2.2.</p></article><article class="sys"><p class="size">Up to 3000 × 2800 mm · 300 kg</p><h3>72 FSD floor-spring door</h3><p>German Dorma floor spring in single or double leaf, holding open at 90°. Optional motorised BESA control. K value 2.5.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="aluminium-doors" data-nav="products" class="section soft" id="ad-built" aria-labelledby="adb-h">
+    <div class="wrap">
+      <p class="eyebrow">In every door</p>
+      <h2 class="h2" id="adb-h">Built into every door</h2>
+      <div class="rule"></div>
+      <div class="layers">
+        <img src="img/ad-profile.jpg" alt="Cutaway of an aluminium door profile with thermal break" loading="lazy">
+        <div>
+          <ol class="points">
+            <li><div><b>Continuous rubber seals</b><span>Keep out water, drafts, noise and dust, and resist weather and ageing.</span></div></li>
+            <li><div><b>One-piece hook lock</b><span>Stronger, with a firmer clamp, and easy to service.</span></div></li>
+            <li><div><b>European hardware</b><span>Sobinco, Athmer, FritsJurgens, ISEO and Dorma.</span></div></li>
+          </ol>
+          <p style="margin:32px 0 0; font-weight:600">12 frame colours</p>
+          <ul class="swatches" aria-label="Frame colour samples"><li style="background:#4b4f50"></li><li style="background:#8e8f8a"></li><li style="background:#999798"></li><li style="background:#5d6065"></li><li style="background:#32201c"></li><li style="background:#e68125"></li><li style="background:#bbb6a0"></li><li style="background:#826d58"></li><li style="background:#202022"></li><li style="background:#06387d"></li><li style="background:#f6f8f7"></li><li style="background:#544f4b"></li></ul>
+          <p class="note">Colours are approximate on screen; ask us for physical samples.</p>
+        </div>
+      </div>
+      <p style="margin-top:40px"><a class="btn dark" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
+  <!-- Vintage French doors page -->
+  <section data-page="french-doors" data-nav="products" class="split reverse" id="french-doors" aria-labelledby="fd-h">
+    <div class="split-media" style="background-image:url('img/fr-mb80-door.jpg')" role="img" aria-label="White arched French casement door opening to a garden"></div>
+    <div class="split-body">
+      <a class="back" href="#doors">&larr; Our doors</a>
+      <p class="eyebrow" style="color:var(--tint)">Eiffel Collection</p>
+      <h2 class="h2" id="fd-h">Vintage French doors</h2>
+      <div class="rule"></div>
+      <p class="lead">Classic arched French doors with grilles, in inward, outward or double-opening versions, built on the same thermally broken Eiffel profiles as our French windows.</p>
+      <p style="margin-top:32px"><a class="btn" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
+  <section data-page="french-doors" data-nav="products" class="section" id="fd-models" aria-labelledby="fdm-h">
+    <div class="wrap">
+      <p class="eyebrow">Eiffel Series</p>
+      <h2 class="h2" id="fdm-h">French doors</h2>
+      <div class="rule"></div>
+      <div class="models">
+        <article class="model">
+          <img src="img/fr-mb80-door.jpg" alt="White arched French casement door opening to a garden" loading="lazy">
+          <div class="model-body"><h3>Eiffel MB80 French casement door</h3><p class="tag">A door to cherish</p><ul><li>80mm frame depth</li><li>Inward, outward or double-opening</li><li>24mm C-type thermal strip, triple seals</li><li>Bespoke premium hardware</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/fr-ms25-door.jpg" alt="Black arched French entry door with glass panels" loading="lazy">
+          <div class="model-body"><h3>Eiffel MS25 outward-opening French door</h3><p class="tag">A seamless link between inside and out</p><ul><li>125mm frame depth</li><li>44mm ultra-wide thermal strip, triple seals</li><li>Decorative grille styles</li><li>Bespoke premium hardware</li></ul></div>
+        </article>
+      </div>
+      <div class="limits-wrap">
+        <table class="limits">
+          <caption>Door opening size limits</caption>
+          <thead><tr><th scope="col">Door</th><th scope="col">Width</th><th scope="col">Height</th></tr></thead>
+          <tbody>
+            <tr><td>3 hinges</td><td>500–900mm</td><td>1200–2400mm</td></tr>
+            <tr><td>4 hinges</td><td>500–900mm</td><td>2400–3000mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Grille styles: triangular, flat and large. Subject to final data from the technical department. See the <a href="#eiffel">Eiffel Series</a> for the four core pillars.</p>
+      <p style="margin-top:32px"><a class="btn dark" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
   <!-- Feature: custom entry doors -->
   <section data-page="entry-doors" data-nav="products" class="split reverse" id="entry-doors" aria-labelledby="custom">
     <div class="split-media" style="background-image:url('img/pivot-door.jpg')" role="img" aria-label="Black pivot entry door, model M-25001, opening into a living room"></div>
     <div class="split-body">
-      <a class="back" href="#products">&larr; All products</a>
+      <a class="back" href="#doors">&larr; Our doors</a>
       <p class="eyebrow" id="m-25001" style="color:var(--tint); scroll-margin-top: 120px">Model M-25001</p>
       <h2 class="h2" id="custom">Custom entry doors</h2>
       <div class="rule"></div>
@@ -1237,6 +1397,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
             <option>Curtain wall</option>
             <option>French windows</option>
             <option>French doors</option>
+            <option>Aluminium doors</option>
             <option>Entry door</option>
             <option>Aluminium windows</option>
             <option>Casement windows and doors</option>
