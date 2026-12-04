@@ -333,6 +333,11 @@ section[id] { scroll-margin-top: 84px; }
   .sectors { grid-template-columns: 1fr; }
 }
 
+/* Products row with four cards */
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cards.four { grid-template-columns: 1fr; } }
+
 /* Product pages */
 a.card { text-decoration: none; color: var(--panel-fg); transition: transform .2s, box-shadow .2s; }
 a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(17,32,47,.2); }
@@ -393,6 +398,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
         <ul class="drop-menu" id="products-menu">
           <li><a href="#windows-doors">Our Windows</a></li>
           <li><a href="#entry-doors">Our Doors</a></li>
+          <li><a href="#sunrooms">Our Sunrooms</a></li>
         </ul>
       </div>
       <a href="#showroom" data-tab="showroom">Our Showroom</a>
@@ -435,7 +441,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
         <a class="btn solid" href="#contact">Request a Quote</a>
         <a class="btn dark" href="tel:+14372975655">Call 437-297-5655</a>
       </div>
-      <p class="cta-mail"><a href="mailto:1989windowsltd@gmail.com">1989windowsltd@gmail.com</a></p>
+      <p class="cta-mail"><a href="mailto:info@1989windows.com">info@1989windows.com</a></p>
     </div>
   </section>
 
@@ -612,7 +618,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
     <div class="wrap">
       <h2 class="h2" id="prod">Products</h2>
       <div class="rule"></div>
-      <div class="cards">
+      <div class="cards four">
         <a class="card" href="#curtain-wall">
           <img src="img/curtain-wall.jpg" alt="Glass curtain wall towers seen from below" loading="lazy">
           <div class="card-body">
@@ -635,6 +641,14 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
             <b>Entry doors</b>
             <h3>Cast-aluminium entrance door collection</h3>
             <span class="card-more">View entry doors <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="#sunrooms">
+          <img src="img/sunroom-hero.jpg" alt="Glass sunroom on a lakeside deck at dusk" loading="lazy">
+          <div class="card-body">
+            <b>Sunrooms</b>
+            <h3>Aluminium and glass sunrooms, retractable rooms and lift windows</h3>
+            <span class="card-more">View sunrooms <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
       </div>
@@ -838,6 +852,104 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
     </div>
   </section>
 
+  <!-- Sunrooms page -->
+  <section data-page="sunrooms" data-nav="products" class="split reverse" id="sunrooms" aria-labelledby="sr-h">
+    <div class="split-media" style="background-image:url('img/sunroom-hero.jpg'); background-position: 30% center" role="img" aria-label="Glass sunroom on a lakeside deck at dusk"></div>
+    <div class="split-body">
+      <a class="back" href="#products">&larr; All products</a>
+      <p class="eyebrow" style="color:var(--tint)">Products</p>
+      <h2 class="h2" id="sr-h">Sunrooms</h2>
+      <div class="rule"></div>
+      <p class="lead">Where there is love, there is sunshine. Aluminium and glass sunrooms built on aviation-grade profiles with insulated, laminated glass, so the room stays dry, quiet and comfortable in every season. No more summer “steam room” or winter “ice cellar”.</p>
+      <p style="margin-top:32px"><a class="btn" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
+  <section data-page="sunrooms" data-nav="products" class="section" id="sr-advantages" aria-labelledby="sra-h">
+    <div class="wrap">
+      <p class="eyebrow">Why our sunrooms</p>
+      <h2 class="h2" id="sra-h">Eight key advantages</h2>
+      <div class="rule"></div>
+      <div class="layers">
+        <img src="img/sunroom-gable.jpg" alt="Gabled glass sunroom with lounge chairs, looking out over fields and a pond" loading="lazy">
+        <ol class="points">
+          <li><div><b>Complete and watertight</b><span>Four-layer seals, five-stage drainage and indoor secondary drainage. Multi-chamber posts and beams withstand Force 12 storms.</span></div></li>
+          <li><div><b>Quiet inside</b><span>Multi-layer insulated tempered glass, EPDM seals and foam-filled profile cavities block outside noise.</span></div></li>
+          <li><div><b>Warm in winter, cool in summer</b><span>PA66 thermal-break strips and UV-protective Low-E glass keep out cold and heat and cut energy use.</span></div></li>
+          <li><div><b>Aviation-grade aluminium</b><span>Strong, corrosion-resistant profiles that won’t warp in heat or degrade in the cold.</span></div></li>
+          <li><div><b>Easy installation</b><span>Mortise-and-tenon joinery for higher load-bearing capacity, pre-assembled at the factory before delivery.</span></div></li>
+          <li><div><b>Your style, your colours</b><span>Sloped, gabled, flat, upturned-eave, front-arched and diamond roofs, with different interior and exterior colours.</span></div></li>
+          <li><div><b>Smart control</b><span>Voice control for windows, sunshades and lights, and a wind-and-rain sensor that closes windows automatically.</span></div></li>
+          <li><div><b>Spans up to 12 m</b><span>Single-slope spans for pools, terraces and villa balconies.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="sunrooms" data-nav="products" class="section soft" id="sr-collection" aria-labelledby="src-h">
+    <div class="wrap">
+      <p class="eyebrow">Sunroom collection</p>
+      <h2 class="h2" id="src-h">Find your sunroom</h2>
+      <div class="rule"></div>
+      <div class="models">
+        <article class="model">
+          <img src="img/sunroom-l1.jpg" alt="Flat-roof sunroom attached to a modern house, lit at dusk" loading="lazy">
+          <div class="model-body"><h3>L1 sunroom</h3><p class="tag">Our best seller: stylish living, pure comfort</p><ul><li>115 × 65 × 3 mm main beam, 110 × 110 × 3 mm posts</li><li>Technoform 18.6 mm thermal strip</li><li>Laminated, insulated or solar-control glass up to 45.76 mm</li><li>Casement skylight</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/sunroom-l3.jpg" alt="Sunroom with open glass doors onto a lawn beside a white house" loading="lazy">
+          <div class="model-body"><h3>L3 sunroom</h3><p class="tag">High-end, weatherproof and elegant</p><ul><li>Heavier 135 × 65 × 3 mm main beam</li><li>Technoform 18.6 mm and 27 mm thermal strips</li><li>Insulated or solar-control glass up to 45.76 mm</li><li>Casement skylight</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/sunroom-mobile.jpg" alt="Retractable arched glass sunroom over a lawn with palm trees" loading="lazy">
+          <div class="model-body"><h3>Mobile sunroom</h3><p class="tag">Open it to the sky, close it for shelter</p><ul><li>Spans up to 12 m for clubhouse terraces and pools</li><li>M-type or L wall-mounted opening</li><li>Optional insulated or solar-control glass</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/sunroom-lift.jpg" alt="Living room with a large lift window looking onto a pool" loading="lazy">
+          <div class="model-body"><h3>Intelligent lift window</h3><p class="tag">A new kind of balcony window</p><ul><li>Insulated and non-insulated versions</li><li>Glass up to 41 mm thick</li><li>Rain sensor, motor and remote control included</li></ul></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="sunrooms" data-nav="products" class="split" id="sr-smart" aria-labelledby="srs-h">
+    <div class="split-media" style="background-image:url('img/sunroom-smart.jpg')" role="img" aria-label="Hand holding a phone app that controls a motorised glass roof"></div>
+    <div class="split-body">
+      <p class="eyebrow" style="color:var(--tint)">Intelligent system</p>
+      <h2 class="h2" id="srs-h">Free your hands</h2>
+      <div class="rule"></div>
+      <p class="lead">Connect the sunroom to your smart home assistant. Open windows for fresh air, run the sunshades and switch the light strips by voice, and let the wind-and-rain sensor close the windows when the weather turns.</p>
+    </div>
+  </section>
+
+  <section data-page="sunrooms" data-nav="products" class="section" id="sr-specs" aria-labelledby="srp-h">
+    <div class="wrap">
+      <p class="eyebrow">Product parameters</p>
+      <h2 class="h2" id="srp-h">Sunroom specifications</h2>
+      <div class="limits-wrap">
+        <table class="limits">
+          <caption>Profiles in mm (height × width × wall)</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">L1 sunroom</th><th scope="col">L3 sunroom</th></tr></thead>
+          <tbody>
+            <tr><td>Main beam</td><td>115 × 65 × 3</td><td>135 × 65 × 3</td></tr>
+            <tr><td>Side beam</td><td>115 × 110 × 3</td><td>135 × 110 × 3</td></tr>
+            <tr><td>Secondary beam</td><td>51 × 65 × 2.5</td><td>60 × 65 × 3</td></tr>
+            <tr><td>Front beam</td><td>18 × 110 × 2.2</td><td>91 × 110 × 2.5</td></tr>
+            <tr><td>Post</td><td>110 × 110 × 3</td><td>110 × 110 × 2.5</td></tr>
+            <tr><td>Wall hook</td><td>105 × 31 × 3.5</td><td>120 × 31 × 6.5</td></tr>
+            <tr><td>Thermal strip</td><td>Technoform 18.6</td><td>Technoform 18.6 and 27</td></tr>
+            <tr><td>Laminated glass</td><td>5 + 0.76 PVB + 5 (10.76 total)</td><td>Not offered</td></tr>
+            <tr><td>Insulated glass</td><td>5 + 0.76 PVB + 5 + 15A + 5 (30.76 total)</td><td>5 + 0.76 PVB + 5 + 15A + 5 (30.76 total)</td></tr>
+            <tr><td>Solar-control glass</td><td>5 + 0.76 PVB + 5 + 30A + 5 (45.76 total)</td><td>5 + 0.76 PVB + 5 + 30A + 5 (45.76 total)</td></tr>
+            <tr><td>Skylight</td><td>Casement</td><td>Casement</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Subject to final data from the technical department.</p>
+      <p style="margin-top:40px"><a class="btn dark" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
   <!-- Eiffel pillars -->
   <section data-page="eiffel" data-nav="products" class="section" id="eiffel" aria-labelledby="eif">
     <div class="wrap">
@@ -898,7 +1010,11 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
         <h2 class="h2" id="con">Ready for a Brighter Home?</h2>
         <p class="lead">Tell us a little about your project. Share what you have in mind, and we’ll be in touch to discuss the next steps.</p>
       </div>
-      <form class="quote-card" id="quote-form" novalidate>
+      <form class="quote-card" id="quote-form" action="https://formsubmit.co/info@1989windows.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New quote request from 1989windows.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://www.1989windows.com/#quote-sent">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0">
         <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -910,6 +1026,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
             <option>French doors</option>
             <option>Entry door</option>
             <option>Casement windows and doors</option>
+            <option>Sunroom</option>
             <option>Other</option>
           </select>
         </div>
@@ -917,6 +1034,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
         <div class="wide form-foot">
           <button type="submit" class="btn-tan">Request My Quote</button>
           <p class="form-status" id="q-status" role="status" aria-live="polite"></p>
+          <span id="quote-sent" hidden></span>
         </div>
       </form>
     </div>
@@ -945,7 +1063,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
         <h2 class="foot-h">Get in touch</h2>
         <ul class="foot-links foot-contact">
           <li>Phone: <a href="tel:+14372975655">437-297-5655</a></li>
-          <li>Email: <a href="mailto:1989windowsltd@gmail.com">1989windowsltd@gmail.com</a></li>
+          <li>Email: <a href="mailto:info@1989windows.com">info@1989windows.com</a></li>
         </ul>
       </div>
     </div>
@@ -963,8 +1081,14 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
     var email = document.getElementById('q-email');
     if (!name.value.trim()) { status.textContent = 'Enter your name.'; name.focus(); return; }
     if (!email.value.trim() || !email.checkValidity()) { status.textContent = 'Enter a valid email address.'; email.focus(); return; }
-    status.textContent = 'This preview form does not send requests yet. Once the site is live, quote requests will go to the team.';
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    status.textContent = 'Sending your request…';
+    form.submit();
   });
+  if (location.hash === '#quote-sent') {
+    status.textContent = 'Thank you! Your request has been sent. We will be in touch soon.';
+  }
 })();
 </script>
 <script>
