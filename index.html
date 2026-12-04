@@ -87,16 +87,19 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .site-header .wrap { max-width: none; padding-left: max(clamp(16px, 3vw, 48px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(16px, 3vw, 48px), env(safe-area-inset-right, 0px)); }
 .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
 .logo { color: var(--logo); }
-/* Logo: the client's artwork used as a mask, so it takes the surrounding text colour in both themes. */
+/* Logo: the client's artwork in navy with gold rules; the light version is used on dark backgrounds. */
 .logo-img {
-  display: inline-block; flex: none; aspect-ratio: 870 / 385; max-width: 100%; background: currentColor;
-  -webkit-mask: url("img/logo.png") center / contain no-repeat; mask: url("img/logo.png") center / contain no-repeat;
+  display: inline-block; flex: none; aspect-ratio: 1610 / 481; max-width: 100%;
+  background: url("img/logo.png") center / contain no-repeat;
 }
-.logo .logo-img { width: 132px; }
+.site-footer .logo-img { background-image: url("img/logo-light.png"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo .logo-img { background-image: url("img/logo-light.png"); } }
+:root[data-theme="dark"] .logo .logo-img { background-image: url("img/logo-light.png"); }
+.logo .logo-img { width: 172px; }
 .foot-logo { margin: 0 0 22px; color: #e3dccf; line-height: 0; }
 .foot-logo .logo-img { width: 240px; }
 .foot-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-.foot-copy .logo-img { width: 84px; color: #e3dccf; }
+.foot-copy .logo-img { width: 110px; }
 .nav { display: flex; gap: clamp(14px, 2.4vw, 32px); flex-wrap: wrap; }
 .nav a { font-size: 16px; font-weight: 400; text-decoration: none; padding-block: 4px; border-bottom: 1px solid transparent; color: var(--muted); }
 .nav a:hover { border-color: var(--accent); color: var(--fg); }
