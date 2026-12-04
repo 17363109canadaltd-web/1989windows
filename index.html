@@ -87,19 +87,19 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .site-header .wrap { max-width: none; padding-left: max(clamp(16px, 3vw, 48px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(16px, 3vw, 48px), env(safe-area-inset-right, 0px)); }
 .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
 .logo { color: var(--logo); }
-/* Logo: the client's artwork in navy with gold rules; the light version is used on dark backgrounds. */
+/* Logo: the client's artwork with gold rules either side of WINDOWS AND DOORS; the light version is used on dark backgrounds. */
 .logo-img {
-  display: inline-block; flex: none; aspect-ratio: 1610 / 481; max-width: 100%;
+  display: inline-block; flex: none; aspect-ratio: 1260 / 385; max-width: 100%;
   background: url("img/logo.png") center / contain no-repeat;
 }
 .site-footer .logo-img { background-image: url("img/logo-light.png"); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo .logo-img { background-image: url("img/logo-light.png"); } }
 :root[data-theme="dark"] .logo .logo-img { background-image: url("img/logo-light.png"); }
-.logo .logo-img { width: 172px; }
+.logo .logo-img { width: 191px; }
 .foot-logo { margin: 0 0 22px; color: #e3dccf; line-height: 0; }
-.foot-logo .logo-img { width: 240px; }
+.foot-logo .logo-img { width: 300px; }
 .foot-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-.foot-copy .logo-img { width: 110px; }
+.foot-copy .logo-img { width: 122px; }
 .nav { display: flex; gap: clamp(14px, 2.4vw, 32px); flex-wrap: wrap; }
 .nav a { font-size: 16px; font-weight: 400; text-decoration: none; padding-block: 4px; border-bottom: 1px solid transparent; color: var(--muted); }
 .nav a:hover { border-color: var(--accent); color: var(--fg); }
@@ -340,6 +340,18 @@ section[id] { scroll-margin-top: 84px; }
 .cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .cards.four { grid-template-columns: 1fr; } }
+
+/* Our windows: range pages */
+.sys-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sys-img { display: block; width: calc(100% + 48px); max-width: none; margin: -26px -24px 6px; aspect-ratio: 4 / 5; object-fit: contain; background: #ffffff; border-bottom: 1px solid var(--line); }
+.range-h { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 30px); font-weight: 400; line-height: 1.2; margin: 56px 0 8px; }
+.range-h:first-of-type { margin-top: 0; }
+.range-lead { margin: 0 0 22px; color: var(--muted); max-width: 70ch; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.projects img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 1100px) { .sys-grid.five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .sys-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } .projects { grid-template-columns: 1fr; } .projects img { aspect-ratio: 16 / 10; } }
+@media (max-width: 600px) { .sys-grid.five { grid-template-columns: 1fr; } }
 
 /* Product pages */
 a.card { text-decoration: none; color: var(--panel-fg); transition: transform .2s, box-shadow .2s; }
@@ -634,7 +646,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
           <img src="img/french-window.jpg" alt="Black arched French windows in a wood-panelled room" loading="lazy">
           <div class="card-body">
             <b>Windows and doors</b>
-            <h3>Eiffel Collection French system and engineered system windows</h3>
+            <h3>French windows, aluminium system windows and curtain walls</h3>
             <span class="card-more">View windows and doors <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
@@ -662,8 +674,8 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
   <section data-page="curtain-wall" data-nav="products" class="split reverse" id="curtain-wall" aria-labelledby="cw-h">
     <div class="split-media" style="background-image:url('img/curtain-wall.jpg')" role="img" aria-label="Glass curtain wall towers seen from below"></div>
     <div class="split-body">
-      <a class="back" href="#products">&larr; All products</a>
-      <p class="eyebrow" style="color:var(--tint)">Products</p>
+      <a class="back" href="#windows-doors">&larr; Our windows</a>
+      <p class="eyebrow" style="color:var(--tint)">Our windows</p>
       <h2 class="h2" id="cw-h">Curtain wall</h2>
       <div class="rule"></div>
       <p class="lead">Aluminium and steel glass curtain wall systems from 35mm minimalist profiles to 200mm structural sections, with full-frame, hidden-frame, half-hidden and thermal-break options. We provide installation and technical support for every project.</p>
@@ -677,15 +689,15 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
       <h2 class="h2" id="cw-sys">Curtain wall systems</h2>
       <div class="rule"></div>
       <div class="sys-grid">
-          <article class="sys"><p class="size">80–200 × 65mm</p><h3>Full-frame aluminium glass curtain wall</h3><p>A modern, lightweight façade system widely used on high-rise and commercial buildings.</p><ul><li>Resists rust and UV degradation</li><li>Lighter structural load than masonry</li><li>Sleek, minimal appearance</li><li>Large glass areas with slim frames</li></ul></article>
-          <article class="sys"><p class="size">65–200 × 65mm</p><h3>Hidden-frame aluminium glass curtain wall</h3><p>The structural aluminium frame is concealed for a seamless, all-glass look, ideal where transparency comes first.</p><ul><li>Luxury hotels and resorts</li><li>Corporate offices and headquarters</li><li>High-end retail</li><li>Airports and museums</li></ul></article>
-          <article class="sys"><p class="size">80–200 × 65mm</p><h3>Half-hidden-frame aluminium glass curtain wall</h3><p>A hybrid of full-frame and hidden-frame designs: some mullions are concealed and some framing stays visible, balancing appearance, strength and cost.</p></article>
-          <article class="sys"><p class="size">100–200 × 65mm</p><h3>Thermal-break full-frame curtain wall</h3><p>Full-frame structure with added thermal insulation, for energy-efficient buildings in extreme climates.</p><ul><li>Reduced heat loss and gain</li><li>Helps prevent condensation and mould</li><li>Lower heating and cooling costs</li><li>Meets modern energy codes</li></ul></article>
-          <article class="sys"><p class="size">35mm</p><h3>Minimalism hidden-frame curtain wall</h3><p>Ultra-slim profiles with a frameless look, for high-end projects where transparency and minimal design matter most.</p></article>
-          <article class="sys"><p class="size">35mm</p><h3>Minimalism thermal-break full-frame curtain wall</h3><p>The best balance of ultra-slim sightlines and structural integrity.</p><ul><li>30% better thermal performance than standard 50mm systems</li><li>40% less aluminium than conventional thermal breaks</li><li>Full structural capability despite the slim profile</li></ul></article>
-          <article class="sys"><p class="size">50mm</p><h3>Thermal-break full-frame curtain wall</h3><p>Reliable thermal efficiency and structural integrity without the premium cost of ultra-slim systems.</p><ul><li>Cost-effective for mid- to high-rise buildings</li><li>Proven in extreme climates</li><li>Accessible glazing for simpler maintenance</li></ul></article>
-          <article class="sys"><p class="size">140 × 65mm</p><h3>Steelwork glass curtain wall</h3><p>Combines the strength of steel with the transparency of glass, suited to landmark projects where visual impact and technical performance both matter.</p></article>
-          <article class="sys"><p class="size">140 × 80mm</p><h3>Steelwork glass curtain wall</h3><p>The same steel-and-glass system with a deeper 80mm steel section.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-1.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">80–200 × 65mm</p><h3>Full-frame aluminium glass curtain wall</h3><p>A modern, lightweight façade system widely used on high-rise and commercial buildings.</p><ul><li>Resists rust and UV degradation</li><li>Lighter structural load than masonry</li><li>Sleek, minimal appearance</li><li>Large glass areas with slim frames</li></ul></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-2.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">65–200 × 65mm</p><h3>Hidden-frame aluminium glass curtain wall</h3><p>The structural aluminium frame is concealed for a seamless, all-glass look, ideal where transparency comes first.</p><ul><li>Luxury hotels and resorts</li><li>Corporate offices and headquarters</li><li>High-end retail</li><li>Airports and museums</li></ul></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-3.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">80–200 × 65mm</p><h3>Half-hidden-frame aluminium glass curtain wall</h3><p>A hybrid of full-frame and hidden-frame designs: some mullions are concealed and some framing stays visible, balancing appearance, strength and cost.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-4.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">100–200 × 65mm</p><h3>Thermal-break full-frame curtain wall</h3><p>Full-frame structure with added thermal insulation, for energy-efficient buildings in extreme climates.</p><ul><li>Reduced heat loss and gain</li><li>Helps prevent condensation and mould</li><li>Lower heating and cooling costs</li><li>Meets modern energy codes</li></ul></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-5.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">35mm</p><h3>Minimalism hidden-frame curtain wall</h3><p>Ultra-slim profiles with a frameless look, for high-end projects where transparency and minimal design matter most.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-6.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">35mm</p><h3>Minimalism thermal-break full-frame curtain wall</h3><p>The best balance of ultra-slim sightlines and structural integrity.</p><ul><li>30% better thermal performance than standard 50mm systems</li><li>40% less aluminium than conventional thermal breaks</li><li>Full structural capability despite the slim profile</li></ul></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-7.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">50mm</p><h3>Thermal-break full-frame curtain wall</h3><p>Reliable thermal efficiency and structural integrity without the premium cost of ultra-slim systems.</p><ul><li>Cost-effective for mid- to high-rise buildings</li><li>Proven in extreme climates</li><li>Accessible glazing for simpler maintenance</li></ul></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-8.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">140 × 65mm</p><h3>Steelwork glass curtain wall</h3><p>Combines the strength of steel with the transparency of glass, suited to landmark projects where visual impact and technical performance both matter.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-9.jpg" alt="Section drawings: plan, mullion and transom details" loading="lazy"><p class="size">140 × 80mm</p><h3>Steelwork glass curtain wall</h3><p>The same steel-and-glass system with a deeper 80mm steel section.</p></article>
       </div>
     </div>
   </section>
@@ -696,22 +708,82 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
       <h2 class="h2" id="cw-oth">Windows, doors and glass systems</h2>
       <div class="rule"></div>
       <div class="sys-grid">
-          <article class="sys"><p class="size">50mm series</p><h3>Aluminium casement window and door</h3><p>A dependable, cost-effective casement system for mid- to high-rise projects.</p></article>
-          <article class="sys"><p class="size">55mm series</p><h3>Thermal-break aluminium casement window and door</h3><p>Casement windows and doors with a thermal break for better insulation.</p></article>
-          <article class="sys"><p class="size">46mm series</p><h3>Aluminium floor spring door</h3><p>Commercial glass entrance doors on floor springs.</p><ul><li>Smooth, controlled movement</li><li>Heavy-duty performance</li><li>Adjustable closing speed and force</li><li>One-way or two-way opening</li></ul></article>
-          <article class="sys"><p class="size">100mm</p><h3>Glass louvres</h3><p>Adjustable glass blades for ventilation and light control.</p></article>
-          <article class="sys"><p class="size">Spider fitting</p><h3>Point-fixed glass curtain wall</h3><p>Glass panels held at their corners by stainless spider fittings for an almost frameless façade.</p></article>
-          <article class="sys"><p class="size">Glass fin</p><h3>Full glass curtain wall</h3><p>Floor-to-floor glazing supported by glass fins for maximum transparency.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-casement50.jpg" alt="Section drawings" loading="lazy"><p class="size">50mm series</p><h3>Aluminium casement window and door</h3><p>A dependable, cost-effective casement system for mid- to high-rise projects.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-casement55.jpg" alt="Section drawings" loading="lazy"><p class="size">55mm series</p><h3>Thermal-break aluminium casement window and door</h3><p>Casement windows and doors with a thermal break for better insulation.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-floorspring.jpg" alt="Section drawings" loading="lazy"><p class="size">46mm series</p><h3>Aluminium floor spring door</h3><p>Commercial glass entrance doors on floor springs.</p><ul><li>Smooth, controlled movement</li><li>Heavy-duty performance</li><li>Adjustable closing speed and force</li><li>One-way or two-way opening</li></ul></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-louvre.jpg" alt="Section drawings" loading="lazy"><p class="size">100mm</p><h3>Glass louvres</h3><p>Adjustable glass blades for ventilation and light control.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-spider.jpg" alt="Section drawings" loading="lazy"><p class="size">Spider fitting</p><h3>Point-fixed glass curtain wall</h3><p>Glass panels held at their corners by stainless spider fittings for an almost frameless façade.</p></article>
+          <article class="sys"><img class="sys-img" src="img/cw-detail-glassfin.jpg" alt="Section drawings" loading="lazy"><p class="size">Glass fin</p><h3>Full glass curtain wall</h3><p>Floor-to-floor glazing supported by glass fins for maximum transparency.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="curtain-wall" data-nav="products" class="section soft" id="cw-projects" aria-labelledby="cw-pr">
+    <div class="wrap">
+      <p class="eyebrow">Curtain wall</p>
+      <h2 class="h2" id="cw-pr">Project examples</h2>
+      <div class="rule"></div>
+      <div class="projects">
+        <img src="img/cw-projects-1.jpg" alt="Tall office tower and curved glass corner façades" loading="lazy">
+        <img src="img/cw-projects-2.jpg" alt="Glass towers and low-rise buildings with full-height glazing" loading="lazy">
+        <img src="img/cw-projects-3.jpg" alt="Office building façades with large glass curtain walls" loading="lazy">
       </div>
       <p style="margin-top:40px"><a class="btn dark" href="#contact">Request a Quote</a></p>
     </div>
   </section>
 
   <!-- Windows and doors page -->
-  <section data-page="windows-doors" data-nav="products" class="split reverse" id="windows-doors" aria-labelledby="wd-h">
-    <div class="split-media" style="background-image:url('img/french-window.jpg')" role="img" aria-label="Black arched French windows in a wood-panelled room"></div>
+  <section data-page="windows-doors" data-nav="products" class="split reverse" id="windows-doors" aria-labelledby="ow-h">
+    <div class="split-media" style="background-image:url('img/aw-hero.jpg')" role="img" aria-label="Large dark-framed window looking onto a lake and mountains"></div>
     <div class="split-body">
       <a class="back" href="#products">&larr; All products</a>
+      <p class="eyebrow" style="color:var(--tint)">Products</p>
+      <h2 class="h2" id="ow-h">Our windows</h2>
+      <div class="rule"></div>
+      <p class="lead">Three ranges for every opening: classic French windows, glass curtain walls for larger buildings, and aluminium system windows for the home. Choose one to see the models, details and specifications.</p>
+      <p style="margin-top:32px"><a class="btn" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
+  <section data-page="windows-doors" data-nav="products" class="section" id="wd-ranges" aria-labelledby="wr-h">
+    <div class="wrap">
+      <p class="eyebrow">Three ranges</p>
+      <h2 class="h2" id="wr-h">Explore our windows</h2>
+      <div class="rule"></div>
+      <div class="cards">
+        <a class="card" href="#french-windows">
+          <img src="img/french-window.jpg" alt="Black arched French windows in a wood-panelled room" loading="lazy">
+          <div class="card-body">
+            <b>1. French windows</b>
+            <h3>Eiffel Collection arched and grilled windows and doors</h3>
+            <span class="card-more">View French windows <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="#curtain-wall">
+          <img src="img/curtain-wall.jpg" alt="Glass curtain wall towers seen from below" loading="lazy">
+          <div class="card-body">
+            <b>2. Curtain wall</b>
+            <h3>Façade systems with section details and project examples</h3>
+            <span class="card-more">View curtain walls <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="card" href="#aluminium-windows">
+          <img src="img/aw-65iw.jpg" alt="Living room with floor-to-ceiling aluminium tilt and turn windows" loading="lazy">
+          <div class="card-body">
+            <b>3. Aluminium windows</b>
+            <h3>Tilt &amp; turn, outswing, sliding, motorised and passive system windows</h3>
+            <span class="card-more">View aluminium windows <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- French windows page -->
+  <section data-page="french-windows" data-nav="products" class="split reverse" id="french-windows" aria-labelledby="wd-h">
+    <div class="split-media" style="background-image:url('img/french-window.jpg')" role="img" aria-label="Black arched French windows in a wood-panelled room"></div>
+    <div class="split-body">
+      <a class="back" href="#windows-doors">&larr; Our windows</a>
       <p class="eyebrow" style="color:var(--tint)">Eiffel Collection</p>
       <h2 class="h2" id="wd-h">French system windows and doors</h2>
       <div class="rule"></div>
@@ -720,7 +792,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
     </div>
   </section>
 
-  <section data-page="windows-doors" data-nav="products" class="section" id="wd-models" aria-labelledby="wd-m">
+  <section data-page="french-windows" data-nav="products" class="section" id="wd-models" aria-labelledby="wd-m">
     <div class="wrap">
       <p class="eyebrow">Eiffel Series</p>
       <h2 class="h2" id="wd-m">Windows and doors</h2>
@@ -755,8 +827,146 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
     </div>
   </section>
 
+  <!-- Aluminium windows page -->
+  <section data-page="aluminium-windows" data-nav="products" class="split reverse" id="aluminium-windows" aria-labelledby="aw-h">
+    <div class="split-media" style="background-image:url('img/aw-hero.jpg')" role="img" aria-label="Large dark-framed sliding window looking onto a lake and mountains"></div>
+    <div class="split-body">
+      <a class="back" href="#windows-doors">&larr; Our windows</a>
+      <p class="eyebrow" style="color:var(--tint)">Aluminium system windows</p>
+      <h2 class="h2" id="aw-h">Built as a system, made to be better</h2>
+      <div class="rule"></div>
+      <p class="lead">6060-T6 European-standard aluminium profiles, triple seals, concealed drainage and Belgian Sobinco hardware, in tilt &amp; turn, outswing, sliding, motorised and passive models.</p>
+      <p style="margin-top:32px"><a class="btn" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
+  <section data-page="aluminium-windows" data-nav="products" class="section" id="aw-systems" aria-labelledby="aws-h">
+    <div class="wrap">
+      <p class="eyebrow">Five systems in every window</p>
+      <h2 class="h2" id="aws-h">Designed as a whole</h2>
+      <div class="rule"></div>
+      <div class="sys-grid five">
+        <article class="sys"><p class="size">Aesthetics</p><h3>Modern, minimalist design</h3><ul><li>Fluorocarbon surface finish</li><li>Flush inner and outer frame</li><li>Frameless exterior look</li><li>Panoramic design</li></ul></article>
+        <article class="sys"><p class="size">Energy</p><h3>High efficiency, low carbon</h3><ul><li>Triple-gel insulation design</li><li>Porous foam insulation</li><li>Triple insulating seals</li><li>Warm-edge insulated glass</li></ul></article>
+        <article class="sys"><p class="size">Acoustics</p><h3>Block noise, enjoy the quiet</h3><ul><li>Multi-chamber design</li><li>Insulated acoustic glass</li><li>Triple gasket design</li><li>Pin and glue-injection corners</li></ul></article>
+        <article class="sys"><p class="size">Waterproofing</p><h3>Tight seals, unfazed by storms</h3><ul><li>Concealed drainage channel</li><li>Anti-backflow drainage</li><li>Triple-seal waterproofing</li><li>Pin and glue-injection corners</li></ul></article>
+        <article class="sys"><p class="size">Security</p><h3>Layered protection</h3><ul><li>Tempered glass</li><li>Anti-theft lift handle</li><li>Linked multi-point locking</li><li>Heavy-duty outswing hinge</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="aluminium-windows" data-nav="products" class="section soft" id="aw-range" aria-labelledby="awr-h">
+    <div class="wrap">
+      <p class="eyebrow">The range</p>
+      <h2 class="h2" id="awr-h">Aluminium window models</h2>
+      <div class="rule"></div>
+      <h3 class="range-h">Tilt &amp; turn windows</h3>
+      <p class="range-lead">Inswing windows that tilt open for fresh air or swing fully open for cleaning, with Belgian Sobinco hardware and a baseless handle in silver or black.</p>
+      <div class="models">
+        <article class="model">
+          <img src="img/aw-65iw.jpg" alt="Living room with floor-to-ceiling tilt and turn windows" loading="lazy">
+          <div class="model-body"><h3>65 IW tilt &amp; turn window</h3><p class="tag">Up to 2800 × 1700 mm · 130 kg · K 1.8</p><ul><li>65 mm frame, 27 mm thermal break</li><li>Three-chamber thermal structure</li><li>Patented hidden drainage, co-extruded gaskets</li><li>Porous foam insulation around the glass</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-72iw.jpg" alt="Lounge with a wide tilt and turn window overlooking a lake" loading="lazy">
+          <div class="model-body"><h3>72 IW tilt &amp; turn window</h3><p class="tag">Up to 2800 × 1700 mm · 130 kg · K 1.6</p><ul><li>72 mm frame, Technoform 34 mm thermal break</li><li>Takes glass from 15 to 47 mm</li><li>Patented hidden drainage</li><li>Removable screen sash</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-77iw.jpg" alt="Living room with tilt and turn windows facing misty hills" loading="lazy">
+          <div class="model-body"><h3>77 IW tilt &amp; turn window</h3><p class="tag">Up to 2800 × 1700 mm · 130 kg · K 1.4</p><ul><li>77 mm frame, 39 mm PA66 thermal break</li><li>Mirror-grade glass, over 91.5% light transmission</li><li>Vulcanised one-piece gasket</li><li>Takes glass from 20 to 52 mm</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-77if.jpg" alt="Large flush tilt and turn window with a forest view" loading="lazy">
+          <div class="model-body"><h3>77 IF tilt &amp; turn flush window</h3><p class="tag">Up to 2800 × 1700 mm · 130 kg · K 1.8</p><ul><li>Sash sits flush with the frame</li><li>77 mm frame, Technoform 27 mm thermal break</li><li>Triple-seal structure</li><li>Patented hidden drainage</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-103ifs.jpg" alt="Living room with a flush window and integrated screen facing the sea" loading="lazy">
+          <div class="model-body"><h3>103 IFS tilt &amp; turn flush window with screen</h3><p class="tag">Up to 2800 × 1700 mm · 130 kg · K 1.8</p><ul><li>Integrated screen, security mesh optional</li><li>Flush frame inside and out</li><li>Corner cleats, pins and two-part corner glue</li><li>Patented hidden drainage</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-105ifmax.jpg" alt="Floor-to-ceiling narrow-frame windows opening onto a lawn" loading="lazy">
+          <div class="model-body"><h3>105 IF-MAX narrow tilt &amp; turn window</h3><p class="tag">Up to 2800 × 1700 mm · 130 kg · K 1.9</p><ul><li>Narrow frame, 43 mm sash sightline</li><li>Sash hidden from outside, flush inside</li><li>105 mm frame, 17 / 39 mm thermal breaks</li><li>Patented hidden drainage</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-135ifsmax.jpg" alt="Lounge with narrow-frame windows and integrated screens" loading="lazy">
+          <div class="model-body"><h3>135 IFS-MAX narrow tilt &amp; turn with screen</h3><p class="tag">Up to 2800 × 1700 mm · 130 kg · K 1.9</p><ul><li>Narrow frame, 43 mm sash sightline</li><li>Integrated screen in a 135 mm frame</li><li>Three-chamber insulation with flush isotherm</li><li>Outswing version also available, K 2.3</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-65hs.jpg" alt="Sitting room with a wide hidden-sash window" loading="lazy">
+          <div class="model-body"><h3>65 HS inswing hidden-sash window</h3><p class="tag">Up to 1500 × 5000 mm · 120 kg · K 1.8</p><ul><li>Sash hidden from outside for a fixed-glass look</li><li>German Semperit continuous centre gasket</li><li>Belgian Sobinco hinges</li><li>Optional Aumüller motor</li></ul></div>
+        </article>
+      </div>
+      <h3 class="range-h">Outswing windows with screen</h3>
+      <p class="range-lead">Outward-opening windows with a screen on the inside, so you keep the view and keep insects out.</p>
+      <div class="models">
+        <article class="model">
+          <img src="img/aw-103ows.jpg" alt="Living room with outswing windows and inswing screens facing mountains" loading="lazy">
+          <div class="model-body"><h3>103 OWS outswing window with screen</h3><p class="tag">Up to 1800 × 700 mm sash · 80 kg · K 1.9</p><ul><li>Outswing window with an integrated inswing screen</li><li>Patented heavy-duty outswing hinge</li><li>103 mm frame, 27 mm thermal break</li><li>Patented hidden drainage</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-115owst.jpg" alt="Floor-to-ceiling outswing windows overlooking green hills" loading="lazy">
+          <div class="model-body"><h3>115 OWS-T outswing window with screen</h3><p class="tag">Up to 1500 × 700 mm sash · 80 kg · Insulation grade 8</p><ul><li>Single top-hung outswing sash</li><li>39 mm / 25.3 mm thermal breaks</li><li>Security mesh standard, high-clarity mesh optional</li><li>Built-in anti-detach hinge, bevelled glazing bead</li></ul></div>
+        </article>
+      </div>
+      <h3 class="range-h">Sliding windows</h3>
+      <p class="range-lead">Slim 44 mm interlocks for wider views, in single-, double- and triple-track versions.</p>
+      <div class="models">
+        <article class="model">
+          <img src="img/aw-48sw1.jpg" alt="Living room with a single-track sliding window and mountain view" loading="lazy">
+          <div class="model-body"><h3>48 SW single-track sliding window</h3><p class="tag">Up to 1800 × 2200 mm · 120 kg · K 2.2</p><ul><li>44 mm narrow interlock</li><li>77 or 110 mm frame, 24 mm thermal break</li><li>Sobinco concealed lock and multi-point hooks</li><li>Inswing screen sash optional</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-48sw2.jpg" alt="Office with a double-track sliding window over a city view" loading="lazy">
+          <div class="model-body"><h3>48 SW double-track sliding window</h3><p class="tag">Up to 1800 × 2200 mm · 120 kg · K 2.2</p><ul><li>44 mm narrow interlock</li><li>Triple-seal structure, hidden drainage</li><li>Patented adjustable opening stop</li><li>Sliding screen optional</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-48sw3.jpg" alt="Living room with a triple-track sliding window and lake view" loading="lazy">
+          <div class="model-body"><h3>48 SW triple-track sliding window</h3><p class="tag">Up to 1800 × 2200 mm · 120 kg · K 2.2</p><ul><li>Three tracks for wider openings</li><li>Three-chamber thermal structure</li><li>Patented adjustable opening stop</li><li>Sliding screen optional</li></ul></div>
+        </article>
+      </div>
+      <h3 class="range-h">Motorised windows</h3>
+      <p class="range-lead">Large windows that open at the touch of a control panel, with the motors built into the frame.</p>
+      <div class="models">
+        <article class="model">
+          <img src="img/aw-37rbw.jpg" alt="Living room with a large electric lifting window" loading="lazy">
+          <div class="model-body"><h3>37 RBW electric lifting balcony window</h3><p class="tag">Up to 3200 × 5000 mm · 350 kg</p><ul><li>Ball-screw drive with dual servo motors</li><li>Dedicated balancer system and smart control panel</li><li>German Semperit low-friction gasket</li><li>6 + 20Ar + 6 mm glass</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-103huw.jpg" alt="Dining room with a long electric top-hung window" loading="lazy">
+          <div class="model-body"><h3>103 HUW electric top-hung window</h3><p class="tag">Up to 1500 × 6000 mm · 450 kg</p><ul><li>Dedicated motor drive</li><li>Side-mounted motors keep the opening clear</li><li>Ventilate even when it rains</li><li>Triple-seal structure</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-115tbw.jpg" alt="Living room with a large electric top-swing window" loading="lazy">
+          <div class="model-body"><h3>115 TBW electric top-swing vent window</h3><p class="tag">Up to 4200 × 3000 mm · 350 kg</p><ul><li>Imported UK hardware</li><li>Fast indoor air exchange</li><li>Linked multi-point locking</li><li>115 mm frame, 18.6 mm thermal break</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-65mhw.jpg" alt="Double-height room with an electric centre-pivot window" loading="lazy">
+          <div class="model-body"><h3>65 MHW electric centre-pivot window</h3><p class="tag">Up to 2000 × 2356 mm · 180 kg · K 2.0</p><ul><li>Sobinco concealed centre-pivot hinge</li><li>Imported German Aumüller motor</li><li>Corner cleats, pins and two-part glue</li><li>27 mm thermal break</li></ul></div>
+        </article>
+      </div>
+      <h3 class="range-h">Passive and heavy-load windows</h3>
+      <p class="range-lead">For very high insulation, or for openings that are larger and heavier than standard windows.</p>
+      <div class="models">
+        <article class="model">
+          <img src="img/aw-102ipw.jpg" alt="Building corner with passive-house windows at dusk" loading="lazy">
+          <div class="model-body"><h3>102 IPW passive window</h3><p class="tag">Up to 2800 × 1700 mm · 130 kg · K 0.8</p><ul><li>Passive House Institute (PHI) certified</li><li>Triple glazing, 6 + 15Ar + 6 + 15Ar + 6 mm</li><li>64 mm thermal break</li><li>Sobinco tilt &amp; turn hardware</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-122oss.jpg" alt="Poolside room with large heavy-load fixed glass" loading="lazy">
+          <div class="model-body"><h3>122 OSS heavy-load fixed window</h3><p class="tag">Up to 3000 × 8000 mm · 5000 kg · K 2.4</p><ul><li>Vertical coupling, O-type thermal break</li><li>Takes a 50 × 25 × 3 mm steel tube for extra strength</li><li>122 mm overall depth</li><li>Combines with the rest of the range</li></ul></div>
+        </article>
+        <article class="model">
+          <img src="img/aw-77oss.jpg" alt="Courtyard with floor-to-ceiling heavy-load opening windows" loading="lazy">
+          <div class="model-body"><h3>77 OSS heavy-load opening window</h3><p class="tag">Up to 2800 × 1700 mm · 180 kg · K 2.4</p><ul><li>Tilt &amp; turn sashes up to 170 kg</li><li>Floor-to-ceiling openings</li><li>Special or extra-thick glass</li><li>Sobinco hardware, silver or black</li></ul></div>
+        </article>
+      </div>
+      <p class="note" style="font-size:14px; margin-top:24px">Sizes and loads are maximums per sash. K in W/(m²·K). Across the range: watertightness grade 6, airtightness grade 7–8, wind load grade 9. Subject to final data from the technical department.</p>
+      <p style="margin-top:32px"><a class="btn dark" href="#contact">Request a Quote</a></p>
+    </div>
+  </section>
+
   <!-- System windows -->
-  <section data-page="windows-doors" data-nav="products" class="section soft" id="system-windows" aria-labelledby="wz-h">
+  <section data-page="aluminium-windows" data-nav="products" class="section" id="system-windows" aria-labelledby="wz-h">
     <div class="wrap">
       <div class="wz-head">
         <div>
@@ -1028,6 +1238,7 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
             <option>French windows</option>
             <option>French doors</option>
             <option>Entry door</option>
+            <option>Aluminium windows</option>
             <option>Casement windows and doors</option>
             <option>Sunroom</option>
             <option>Other</option>
