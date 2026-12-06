@@ -104,6 +104,17 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .nav a { font-size: 16px; font-weight: 400; text-decoration: none; padding-block: 4px; border-bottom: 1px solid transparent; color: var(--muted); }
 .nav a:hover { border-color: var(--accent); color: var(--fg); }
 .nav a[aria-current="page"] { border-color: var(--accent); color: var(--fg); }
+/* Authorized dealer logos beside the 1989 logo */
+.brand { display: flex; align-items: center; gap: 18px; }
+.dealer { display: grid; gap: 4px; padding-left: 18px; border-left: 1px solid var(--line); }
+.dealer-label { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.dealer-logos { display: flex; align-items: center; gap: 16px; }
+.dealer-logos a { display: block; text-decoration: none; opacity: .9; transition: opacity .2s; }
+.dealer-logos a:hover { opacity: 1; }
+.dealer-logos img { height: 38px; width: auto; }
+.dealer-logos img.dealer-db { height: 26px; }
+.dealer-text { font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: var(--fg); white-space: nowrap; }
+@media (max-width: 1100px) { .dealer { display: none; } }
 /* Products dropdown */
 .nav-drop { position: relative; display: flex; align-items: center; gap: 2px; }
 .drop-btn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
@@ -415,7 +426,16 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top" data-tab="front" aria-label="1989 Windows and Doors, home"><span class="logo-img" role="img" aria-label="1989 Windows and Doors"></span></a>
+    <div class="brand">
+      <a class="logo" href="#top" data-tab="front" aria-label="1989 Windows and Doors, home"><span class="logo-img" role="img" aria-label="1989 Windows and Doors"></span></a>
+      <div class="dealer" aria-label="Authorized dealer">
+        <span class="dealer-label">Authorized dealer</span>
+        <div class="dealer-logos">
+          <a href="https://www.doorbuilder.ca" target="_blank" rel="noopener"><img src="img/partner-doorbuilder.png" alt="Door Builder Canada" width="560" height="104" class="dealer-db"></a>
+          <a href="https://www.weatherseal.ca" target="_blank" rel="noopener"><img src="img/partner-weatherseal.png" alt="Weather Seal Windows and Doors" width="540" height="154"></a>
+        </div>
+      </div>
+    </div>
     <nav class="nav" aria-label="Main">
       <a href="#about" data-tab="about">About</a>
       <div class="nav-drop">
