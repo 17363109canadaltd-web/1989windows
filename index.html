@@ -145,7 +145,7 @@ html.paged main > section[data-page]:not(.is-active) { display: none; }
 .hero .eyebrow { color: #e6d9bf; }
 .hero .h2 { font-size: clamp(36px, 5.6vw, 64px); max-width: 18ch; }
 .hero .lead { color: #e9edf1; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); margin-top: 44px; }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); margin-top: 44px; }
 .stat { border: 1px solid rgba(250,249,248,.75); padding: 34px 18px; text-align: center; background: rgba(20,32,46,.18); }
 .stat strong { display: block; font-family: var(--serif); font-variation-settings: "SOFT" 50, "opsz" 72; font-size: clamp(30px, 3.6vw, 42px); font-weight: 400; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 .stat span { display: block; margin-top: 14px; font-size: 15px; line-height: 1.45; color: #eef1f4; }
@@ -171,6 +171,11 @@ html.paged main > section[data-page]:not(.is-active) { display: none; }
 .learn-links a:hover .ico { background: var(--panel-fg); color: var(--panel); }
 .ico { width: 76px; height: 76px; border: 1px solid var(--panel-fg); border-radius: 50%; display: grid; place-items: center; transition: background .2s, border-color .2s; }
 .ico svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.trust > div { border: 1px solid var(--panel-fg); padding: 18px 20px; }
+.trust strong { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+.trust svg { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.trust span { display: block; color: var(--panel-muted); font-size: 15px; line-height: 1.5; }
 
 /* Light sections */
 .section { padding-block: clamp(64px, 9vw, 112px); }
@@ -282,6 +287,8 @@ section[id] { scroll-margin-top: 84px; }
 
 @media (max-width: 900px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats .stat:nth-child(5) { grid-column: 1 / -1; }
+  .trust { grid-template-columns: 1fr; }
   .split, .split.reverse { grid-template-columns: 1fr; }
   .split.reverse .split-media { order: 0; }
   .split-media { min-height: 280px; }
@@ -502,7 +509,8 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
         <div class="stat"><strong>15</strong><span>Curtain wall, window and door systems</span></div>
         <div class="stat"><strong>44mm</strong><span>Ultra-wide thermal insulation strip</span></div>
         <div class="stat"><strong>1.8mm</strong><span>Profile wall thickness</span></div>
-        <div class="stat"><strong>Global</strong><span>Overseas installation and technical support</span></div>
+        <div class="stat"><strong>Local</strong><span>Installation and after-sales support</span></div>
+        <div class="stat"><strong>CSA</strong><span>Certified aluminum windows and doors</span></div>
       </div>
     </div>
   </section>
@@ -513,7 +521,11 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
     <div class="split-body">
       <h2 class="h2" id="who">Who we are</h2>
       <div class="rule"></div>
-      <p class="lead">1989 Windows and Doors supplies aluminium building envelope systems for commercial and residential projects. Our range covers unitised and stick curtain walls from 35mm to 200mm series, the Eiffel collection of French windows and doors, and a 2025 line of system entry doors. Every system uses thermal breaks, visible drainage and premium hardware, and our team provides overseas installation and technical support.</p>
+      <p class="lead">1989 Windows and Doors is an authorized dealer for reputable Canadian manufacturers, offering quality, cost-effective windows and doors with a competitive warranty and dependable after-sales service.</p>
+      <div class="trust">
+        <div><strong><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="8"/><path d="M12.5 13l2.5 2.5 4.5-5M11 20l-2 9 7-3 7 3-2-9"/></svg>CSA certified</strong><span>Aluminum windows and doors certified to Canadian standards</span></div>
+        <div><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-4.7 12-11 14C9.7 27 5 22 5 15V7z"/><path d="M11 16l3.5 3.5L21 13"/></svg>Authorized dealer</strong><span>Vinyl lines from trusted local manufacturers</span></div>
+      </div>
       <div class="learn">
         <h3>Learn more</h3>
         <div class="learn-links">
