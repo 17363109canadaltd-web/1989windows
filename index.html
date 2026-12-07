@@ -149,6 +149,12 @@ html.paged main > section[data-page]:not(.is-active) { display: none; }
 .stat { border: 1px solid rgba(250,249,248,.75); padding: 34px 18px; text-align: center; background: rgba(20,32,46,.18); }
 .stat strong { display: block; font-family: var(--serif); font-variation-settings: "SOFT" 50, "opsz" 72; font-size: clamp(30px, 3.6vw, 42px); font-weight: 400; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 .stat span { display: block; margin-top: 14px; font-size: 15px; line-height: 1.45; color: #eef1f4; }
+.why-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); margin-top: 32px; }
+.why-cols > div { border: 1px solid rgba(250,249,248,.75); padding: 26px 28px; background: rgba(20,32,46,.18); }
+.why-cols h3 { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: clamp(24px, 2.6vw, 30px); font-weight: 400; margin: 0 0 6px; color: #fff; }
+.why-cols h3 svg { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.why-cols .who { font-size: 14px; letter-spacing: .02em; color: var(--tint); margin: 0 0 12px; }
+.why-cols p { font-size: 16px; line-height: 1.6; color: #eef1f4; margin: 0; }
 
 /* Split bands (Who we are / Feature / Contact) */
 .split { display: grid; grid-template-columns: 5fr 7fr; background: var(--panel); color: var(--panel-fg); }
@@ -289,6 +295,7 @@ section[id] { scroll-margin-top: 84px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats .stat:nth-child(5) { grid-column: 1 / -1; }
   .trust { grid-template-columns: 1fr; }
+  .why-cols { grid-template-columns: 1fr; }
   .split, .split.reverse { grid-template-columns: 1fr; }
   .split.reverse .split-media { order: 0; }
   .split-media { min-height: 280px; }
@@ -501,10 +508,13 @@ a.card:hover .card-more { text-decoration: underline; text-underline-offset: 4px
   <!-- Why work with us -->
   <section data-page="home" class="hero" id="why-section" aria-labelledby="why">
     <div class="wrap">
-      <p class="eyebrow">Architectural aluminium systems</p>
-      <h2 class="h2" id="why">Why work with us</h2>
+            <h2 class="h2" id="why">Why work with us</h2>
       <div class="rule"></div>
-      <p class="lead">Curtain walls, French-style windows and doors, and cast-aluminium entry doors, engineered for thermal performance and supported from design through installation.</p>
+      <p class="lead">We work on both commercial and residential projects, from full curtain wall façades to the windows in your living room.</p>
+      <div class="why-cols">
+        <div><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 29h22M8 29V5h11v24M19 12h5v17"/><path d="M11 9h2M15 9h1M11 13h2M15 13h1M11 17h2M15 17h1M11 21h2M15 21h1"/></svg>Commercial</h3><p class="who">For architects, developers and contractors</p><p>We supply curtain wall systems for commercial buildings, including unitized and stick systems from 35mm to 200mm series, with thermal breaks built in. We work alongside your design and construction team to meet your project specs, schedule and budget, with support from shop drawings through installation.</p></div>
+        <div><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15L16 5l12 10"/><path d="M7 13v15h18V13"/><path d="M13 28v-8h6v8"/></svg>Residential</h3><p class="who">For homeowners</p><p>Your home should feel bright, quiet and comfortable all year. Every home and every family is different, so we don't do one-size-fits-all. Pick the styles, colours, glass and hardware that suit your needs and your budget, and we'll look after everything from measuring to installation and beyond.</p></div>
+      </div>
       <div class="stats">
         <div class="stat"><strong>15</strong><span>Curtain wall, window and door systems</span></div>
         <div class="stat"><strong>44mm</strong><span>Ultra-wide thermal insulation strip</span></div>
