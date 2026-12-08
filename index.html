@@ -114,7 +114,9 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .dealer-logos img { height: 38px; width: auto; }
 .dealer-logos img.dealer-db { height: 26px; }
 .dealer-text { font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: var(--fg); white-space: nowrap; }
-@media (max-width: 1100px) { .dealer { display: none; } }
+@media (max-width: 1100px) { .dealer-logos img { height: 32px; } .dealer-logos img.dealer-db { height: 22px; } }
+@media (max-width: 760px) { .brand { flex-wrap: wrap; row-gap: 12px; width: 100%; } .dealer { flex-basis: 100%; padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px solid var(--line); } }
+@media (max-width: 400px) { .dealer-logos { gap: 12px; } .dealer-logos img { height: 28px; } .dealer-logos img.dealer-db { height: 19px; } }
 /* Products dropdown */
 .nav-drop { position: relative; display: flex; align-items: center; gap: 2px; }
 .drop-btn { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
